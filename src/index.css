@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-cream font-marathi text-brown antialiased; }
+a:focus-visible, button:focus-visible, input:focus-visible { @apply outline outline-2 outline-offset-2 outline-saffron; }
+
+@keyframes steam { 0% { opacity: 0; transform: translateY(20px) } 40% { opacity: .8 } 100% { opacity: 0; transform: translateY(-30px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+.steam { animation: steam 3.2s ease-in-out infinite; }
+.rise { animation: rise .8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* सणासुदीची थीम */
+h1, h2 { font-family: 'Yatra One', Mukta, sans-serif; font-weight: 400 !important; }
+body { background: #FFF4DF radial-gradient(rgba(217,166,46,.28) 1.5px, transparent 1.6px) 0 0 / 22px 22px; }
+
+/* झेंडूचे तोरण */
+#home { position: relative; padding-top: 30px; }
+#home::before { content: ''; position: absolute; inset: 0 0 auto; height: 34px;
+  background: radial-gradient(circle at 12px 10px, #FFB319 0 9px, #E8781A 10px 11px, transparent 12px) 0 0 / 24px 34px repeat-x,
+    radial-gradient(ellipse 5px 11px at 24px 22px, #3f7d3a 98%, transparent) 0 0 / 24px 34px repeat-x; }
+#home h1 { color: #FFD36B; text-shadow: 0 3px 0 #7a2e0c, 0 10px 30px rgba(0,0,0,.45); }
+#home .rounded-t-full { outline: 2px solid rgba(217,166,46,.6); outline-offset: 10px; box-shadow: 0 0 80px rgba(232,120,26,.55); }
+
+main h2 { font-size: 2.5rem; line-height: 1.35; }
+#specialities h2::after, #menu h2::after, #gallery h2::after, #contact h2::after {
+  content: '❖'; display: block; font-size: 1.1rem; color: #D9A62E; text-shadow: -3rem 0 #E8781A, 3rem 0 #E8781A; }
+
+/* गडद, उठावदार मेनू */
+#menu { background: linear-gradient(160deg, #4a2414, #24110A); color: #FFF4DF; border-color: #D9A62E; }
+#menu li, #menu input { color: #3B1F12; }
+#menu li { background: linear-gradient(145deg, #fffaf0, #ffe9bd); }
+#menu [aria-pressed] { border-color: #D9A62E; }
+#menu [aria-pressed='true'] { background: linear-gradient(90deg, #E8781A, #D9A62E); color: #24110A; }
+
+#specialities li { background: #fffaf0; border: 2px solid #D9A62E; border-radius: 6rem 6rem 1.25rem 1.25rem; box-shadow: 0 14px 30px -12px rgba(122,46,12,.45); }
+#gallery li button { border: 4px solid #D9A62E; box-shadow: 0 12px 24px -10px rgba(59,31,18,.55); }
+#about { background: linear-gradient(150deg, #5a2a12, #3B1F12 60%, #24110A); }
